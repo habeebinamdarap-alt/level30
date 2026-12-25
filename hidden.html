@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d0b">
+
+<title>Operation Santa | 03-Conference Room</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap');
+
+:root {
+    --bg:#070d0b;
+    --panel:#101b17;
+    --green:#8df0b0;
+    --red:#ff554e;
+    --gold:#f5cc70;
+    --muted:#9eb1a5;
+    --line:#294438;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    min-height:100vh;
+    color:#edf6ef;
+    background:radial-gradient(ellipse at 50% -10%,#1b4931 0%,#0a1711 42%,#050907 100%);
+    font-family:'DM Sans',sans-serif;
+}
+
+body:before {
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.10;
+    background-image:
+        linear-gradient(#9debb0 1px,transparent 1px),
+        linear-gradient(90deg,#9debb0 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:linear-gradient(to bottom,black,transparent 75%);
+}
+
+.wrap {
+    width:min(760px,100%);
+    margin:auto;
+    padding:22px 18px 34px;
+    position:relative;
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding:9px 0 17px;
+    gap:10px;
+}
+
+.logo {
+    font:700 13px Orbitron,sans-serif;
+    letter-spacing:1.4px;
+}
+
+.logo b {
+    color:var(--red);
+}
+
+.classified {
+    font:10px 'Share Tech Mono',monospace;
+    color:var(--gold);
+    border:1px solid #765f31;
+    padding:6px 8px;
+    letter-spacing:1px;
+}
+
+.kicker {
+    font:11px 'Share Tech Mono',monospace;
+    color:var(--green);
+    letter-spacing:2px;
+    margin:28px 0 12px;
+}
+
+h1 {
+    font:900 clamp(38px,8vw,64px)/.98 Orbitron,sans-serif;
+    letter-spacing:-2px;
+    margin:0 0 18px;
+}
+
+h1 em {
+    font-style:normal;
+    color:var(--green);
+    text-shadow:0 0 22px #8df0b044;
+}
+
+.lead {
+    font-size:15px;
+    line-height:1.7;
+    color:#c2d2c7;
+    margin:0 0 22px;
+}
+
+.panel {
+    background:linear-gradient(145deg,#14251c,#0c1511);
+    border:1px solid #345341;
+    border-radius:14px;
+    padding:20px;
+    margin:18px 0;
+    box-shadow:0 18px 45px #0007;
+    position:relative;
+}
+
+.panel:before {
+    content:"";
+    position:absolute;
+    left:0;
+    top:16px;
+    bottom:16px;
+    width:3px;
+    background:var(--red);
+    border-radius:0 5px 5px 0;
+}
+
+.paneltop {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    font:11px 'Share Tech Mono',monospace;
+    color:var(--gold);
+    letter-spacing:1px;
+    margin-bottom:14px;
+}
+
+.state {
+    color:var(--green);
+}
+
+.clue {
+    font-size:16px;
+    line-height:1.9;
+    margin:0;
+    color:#f0f7f1;
+}
+
+.hint {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin:14px 0 20px;
+}
+
+.btn {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--red);
+    color:white;
+    padding:16px 18px;
+    border-radius:8px;
+    font:12px 'Share Tech Mono',monospace;
+    letter-spacing:1.3px;
+}
+
+.btn span {
+    font-size:20px;
+}
+
+.meme {
+    border:1px dashed #536e5d;
+    background:#0b130f;
+    border-radius:10px;
+    padding:13px 15px;
+    margin:17px 0;
+    color:#dbe9de;
+    font-size:13px;
+    line-height:1.55;
+}
+
+.meme strong {
+    color:var(--gold);
+    font:11px 'Share Tech Mono',monospace;
+    letter-spacing:1px;
+    display:block;
+    margin-bottom:5px;
+}
+
+footer {
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    margin-top:30px;
+    text-align:center;
+    color:#73877a;
+    font:10px 'Share Tech Mono',monospace;
+    letter-spacing:1.2px;
+}
+
+/* CLASSIFIED ACCESS BUTTON */
+
+.secret-access {
+    width:100%;
+    margin-top:20px;
+    padding:15px;
+    background:#101b17;
+    border:1px dashed #765f31;
+    border-radius:8px;
+    color:var(--gold);
+    font:12px 'Share Tech Mono',monospace;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.secret-access:hover {
+    background:#1b3023;
+    border-color:var(--green);
+    box-shadow:0 0 18px #8df0b022;
+}
+
+/* SECRET LOGIN AND SECRET PAGE */
+
+#secretLogin,
+#secretPage {
+    display:none;
+    margin-top:25px;
+    padding:25px 18px;
+    background:#030806;
+    border:1px solid #345341;
+    border-radius:14px;
+    box-shadow:0 0 35px #8df0b022;
+    text-align:center;
+}
+
+.secret-heading {
+    color:var(--red);
+    font:700 17px Orbitron,sans-serif;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.secret-text {
+    color:var(--muted);
+    font:12px/1.8 'Share Tech Mono',monospace;
+}
+
+#secretPassword {
+    width:100%;
+    padding:15px;
+    margin:20px 0 12px;
+    background:#070d0b;
+    border:1px solid var(--green);
+    border-radius:6px;
+    color:var(--green);
+    text-align:center;
+    font:16px 'Share Tech Mono',monospace;
+    outline:none;
+}
+
+#secretPassword:focus {
+    box-shadow:0 0 15px #8df0b055;
+}
+
+.secret-button {
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:6px;
+    background:var(--red);
+    color:white;
+    font:12px 'Share Tech Mono',monospace;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.secret-button:hover {
+    filter:brightness(1.2);
+    transform:translateY(-2px);
+}
+
+#secretError {
+    color:var(--red);
+    font:12px 'Share Tech Mono',monospace;
+    margin-top:15px;
+}
+
+#secretPage {
+    border-color:var(--green);
+    box-shadow:0 0 35px #8df0b033;
+}
+
+#secretPage .access {
+    color:var(--green);
+    font:700 20px Orbitron,sans-serif;
+    letter-spacing:2px;
+}
+
+#secretPage pre {
+    color:var(--green);
+    font:bold 10px/1.35 'Share Tech Mono',monospace;
+    text-align:left;
+    overflow-x:auto;
+    text-shadow:0 0 12px #8df0b0;
+    display:inline-block;
+    max-width:100%;
+    margin:25px auto;
+}
+
+.gold {
+    color:var(--gold);
+    font:12px/2 'Share Tech Mono',monospace;
+    letter-spacing:1px;
+    margin:15px 0 25px;
+}
+
+.back-button {
+    background:#1b4931;
+    border:1px solid var(--green);
+}
+
+@media(max-width:480px) {
+    .clue {
+        font-size:14px;
+    }
+
+    .wrap {
+        padding:16px;
+    }
+
+    #secretPage pre {
+        font-size:clamp(5px,1.45vw,8px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<!-- MAIN CONFERENCE ROOM PAGE -->
+
+<div id="mainMission">
+
+<header>
+    <div class="logo">🎅 OPERATION <b>SANTA</b></div>
+    <div class="classified">CLASSIFIED // 2026</div>
+</header>
+
+<p class="kicker">INTELLIGENCE REPORT // 02</p>
+
+<h1>THE SECRET <em>MEETING.</em></h1>
+
+<p class="lead">
+Wah agent wah! Pehla mission kar liya complete.
+Ab agle clue ke liye badhao apne feet!
+Your investigation is getting interesting.
+</p>
+
+<section class="panel">
+
+<div class="paneltop">
+    <span>🧩 INTELLIGENCE FILE 02</span>
+    <span class="state">MISSION: ACTIVE</span>
+</div>
+
+<p class="clue">
+Jahan chaar log baithkar banate hain plans,<br>
+Kabhi serious meetings, toh kabhi random discussions!<br>
+Ideas ka hota hai jahaan full-on attack,<br>
+Wahin milega tumhe tumhara next track!
+</p>
+
+</section>
+
+<p class="hint">
+🎯 INTEL: Look for the place where meetings, discussions and ideas happen.
+</p>
+
+<div class="meme">
+<strong>📡 MEME TRANSMISSION</strong>
+Meeting started: 10 AM.<br>
+Actual work started: 11:45 AM. 😂
+</div>
+
+<div class="btn">
+    <span>SCAN THE NEXT LOCATION QR</span>
+    <span>⌁</span>
+</div>
+
+<!-- VISIBLE SECRET ACCESS BUTTON -->
+
+<button class="secret-access" onclick="showSecretLogin()">
+    🔐 ACCESS CLASSIFIED FILE DONT CLICK
+</button>
+
+</div>
+
+
+<!-- SECRET LOGIN SCREEN -->
+
+<section id="secretLogin">
+
+    <div class="secret-heading">
+        ⚠ CLASSIFIED TERMINAL ⚠
+    </div>
+
+    <p class="secret-text">
+        UNAUTHORIZED TRANSMISSION DETECTED<br>
+        IDENTITY VERIFICATION REQUIRED<br><br>
+        WHAT IS OUR OFFICE DEFAULT GATEWAY?
+    </p>
+
+    <input
+        type="password"
+        id="secretPassword"
+        placeholder="ENTER DEFAULT GATEWAY"
+        autocomplete="off"
+    >
+
+    <button class="secret-button" onclick="unlockSecret()">
+        DECRYPT ACCESS
+    </button>
+
+    <p id="secretError"></p>
+
+    <button class="secret-access" onclick="closeSecret()">
+        ↩ BACK TO MISSION
+    </button>
+
+</section>
+
+
+<!-- SECRET VINAYAK PAGE -->
+
+<section id="secretPage">
+
+    <div class="access">
+        <span style="color:var(--gold)">ACCESS GRANTED</span>
+    </div>
+
+    <p class="secret-text">
+        SECURITY BREACH CONFIRMED<br>
+        IDENTITY SUCCESSFULLY DECRYPTED<br>
+        SUBJECT FOUND
+    </p>
+
+<pre>
+██╗   ██╗██╗███╗   ██╗ █████╗ ██╗   ██╗ █████╗ ██╗  ██╗
+██║   ██║██║████╗  ██║██╔══██╗╚██╗ ██╔╝██╔══██╗██║ ██╔╝
+██║   ██║██║██╔██╗ ██║███████║ ╚████╔╝ ███████║█████╔╝
+╚██╗ ██╔╝██║██║╚██╗██║██╔══██║  ╚██╔╝  ██╔══██║██╔═██╗
+ ╚████╔╝ ██║██║ ╚████║██║  ██║   ██║   ██║  ██║██║  ██╗
+  ╚═══╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+</pre>
+
+    <div class="gold">
+        SUBJECT IDENTIFIED: VINAYAK<br><br>
+        🎅 THE SECRET SANTA KNOWS YOUR IDENTITY 🎁
+        <br><br>
+        CHRISTMAS MISSION: SUCCESSFUL
+    </div>
+
+    <button class="secret-button back-button" onclick="closeSecret()">
+        ↩ RETURN TO MISSION
+    </button>
+
+</section>
+
+
+<footer>
+    TOP SECRET • NORTH POLE INTELLIGENCE • DO NOT LEAK
+</footer>
+
+</main>
+
+
+<script>
+
+/* OPEN SECRET LOGIN */
+
+function showSecretLogin() {
+
+    document.getElementById("mainMission").style.display = "none";
+
+    document.getElementById("secretLogin").style.display = "block";
+
+    document.getElementById("secretPage").style.display = "none";
+
+    document.getElementById("secretPassword").value = "";
+
+    document.getElementById("secretError").textContent = "";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* VERIFY PASSWORD */
+
+function unlockSecret() {
+
+    const password = document
+        .getElementById("secretPassword")
+        .value.trim();
+
+    if(password === "10.10.1.11") {
+
+        document.getElementById("secretLogin").style.display = "none";
+
+        document.getElementById("secretPage").style.display = "block";
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }
+
+    else {
+
+        document.getElementById("secretError").textContent =
+            "⛔ ACCESS DENIED! WRONG GATEWAY CODE.";
+
+    }
+
+}
+
+
+/* ENTER KEY SUPPORT */
+
+document.getElementById("secretPassword").addEventListener(
+    "keydown",
+    function(e) {
+
+        if(e.key === "Enter") {
+            unlockSecret();
+        }
+
+    }
+);
+
+
+/* RETURN TO MAIN MISSION */
+
+function closeSecret() {
+
+    document.getElementById("secretPage").style.display = "none";
+
+    document.getElementById("secretLogin").style.display = "none";
+
+    document.getElementById("mainMission").style.display = "block";
+
+    document.getElementById("secretPassword").value = "";
+
+    document.getElementById("secretError").textContent = "";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
